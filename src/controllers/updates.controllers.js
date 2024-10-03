@@ -12,6 +12,18 @@ const addNewUpdate = asyncHandler( async(req, res) => {
     const images = req.files
 
 
+    const updates = await Update.find({});
+    let id;
+
+    if (updates.length > 0) {
+        let lastUpdateArray = products.slice(-1);
+        let lastUpdate = lastUpdateArray[0];
+        id = lastUpdate.id + 1;
+    } else {
+        id = 1;
+    }
+
+
     let urls = []
 
     if(images) {
@@ -22,6 +34,7 @@ const addNewUpdate = asyncHandler( async(req, res) => {
     console.log(urls)
 
     const update = new Update({
+        id,
         title,
         description,
         address,
@@ -39,5 +52,29 @@ const addNewUpdate = asyncHandler( async(req, res) => {
 })
 
 
-export { addNewUpdate }
+const getUpdates = asyncHandler(async (req, res) => {
+    const updates = await Update.find()
+    console.log(updates)
+
+    if(!updates) throw new ApiError(404, "Updates not found!")
+
+    if(updates <= 0) throw new ApiError(400, "Not added any update Yet.")
+
+    res.status(200).json(new ApiResponse(200, updates, "Updates fethched successfully"))
+
+})
+
+const getSingleUpdate = asyncHandler(async (req, res) => {
+    const {id} = req.params
+
+    const update = await Update.findOne({id})
+    console.log(update)
+
+    if(!update) throw new ApiError(404, "Update not found!")
+
+    res.status(200).json(new ApiResponse(200, update, "Fetched update Successfully"))
+})
+
+
+export { addNewUpdate, getUpdates, getSingleUpdate }
 
