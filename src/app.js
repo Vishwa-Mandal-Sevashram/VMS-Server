@@ -23,10 +23,12 @@ app.get('/', (req,res) => {
 
 //import routers
 import updateRouter from './routes/updates.routes.js'
+import projectRouter from './routes/projects.routes.js'
 
 
 //routes declaration
 app.use('/api/v1/updates', updateRouter)
+app.use('/api/v1/projects', projectRouter)
 
 
 

@@ -1,0 +1,69 @@
+import { asyncHandler } from "../utils/asyncHandler.js";
+import { uploadAndExtractURL, removeFromCloudinary, uploadOnCloudinary } from "../utils/cloulinary.js";
+import {Project} from '../models/projects.model.js'
+import { ApiError } from "../utils/ApiError.js";
+import { ApiResponse } from "../utils/ApiResponse.js";
+import axios from "axios";
+
+
+const addNewProject = asyncHandler( async (req, res) => {
+    const { title, description } = req.body
+    const images = req.files
+
+    //code for generating unique id's
+    const projects = await Project.find({});
+    let id;
+
+    if (projects.length > 0) {
+        let lastUpdateArray = projects.slice(-1);
+        let lastUpdate = lastUpdateArray[0];
+        id = Number(lastUpdate.id) + 1;
+    } else {
+        id = 1;
+    }
+
+    //check if images are present with request if attached, then upload on cloudinary
+    let urls = []
+
+    if(images) {
+        const promises = images.map((image) =>  uploadAndExtractURL(image.path))
+        urls = await Promise.all(promises)
+    }
+
+    const project = new Project({
+        id,
+        title,
+        description,
+        images: urls
+    })
+
+    const isCreated = await project.save()
+
+    if(!isCreated) throw new ApiError(400, 'New Project is not created! Please try again')
+
+    return res.status(201).json(new ApiResponse(201, isCreated, "new Project added successfully!"))
+
+})
+
+const getProjects = asyncHandler( async(req, res) => {
+
+    const projects = await Project.find({})
+
+    if(!projects) throw new ApiError(404, "No projects found")
+
+    return res.status(200).json(new ApiResponse(200, projects, "Projects fetched successfully1"))
+})
+
+const getSingleProject = asyncHandler( async(req, res) => {
+    const {id} = req.params
+    
+    const project = await Project.findOne({id})
+    console.log(project)
+
+    if(!project) throw new ApiError(404, "Project not found!")
+
+    res.status(200).json(new ApiResponse(200, project, "Fetched Update successfully!"))
+})
+
+
+export {addNewProject, getProjects, getSingleProject}

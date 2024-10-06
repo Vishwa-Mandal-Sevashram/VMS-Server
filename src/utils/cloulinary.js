@@ -21,7 +21,7 @@ const uploadOnCloudinary = async (localFilePath) => {
         })
 
         if(!uploadResult){
-            throw new ApiError(401, "Something went Wrong while uploading image!");
+            throw new ApiError(400, "Something went Wrong while uploading image! Make sure you have stable internet connection!");
         }
 
         console.log("file is uploaded on cloudinary ", uploadResult.url);

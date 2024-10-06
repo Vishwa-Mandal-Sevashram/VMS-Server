@@ -7,22 +7,24 @@ import axios from "axios";
 
 const addNewUpdate = asyncHandler( async(req, res) => {
     const {title, description, address} = req.body
-    console.log(req.files)
+    // console.log(req.files)
     console.log(req.body)
     const images = req.files
+    console.log(images)
 
-
+    //code for generating unique id's
     const updates = await Update.find({});
     let id;
 
-    if (updates.length > 0) {
-        let lastUpdateArray = products.slice(-1);
+    if(!updates) throw new ApiError(404, "Updates not found!")
+
+    if (updates.length > 0) {   
+        let lastUpdateArray = updates.slice(-1);
         let lastUpdate = lastUpdateArray[0];
-        id = lastUpdate.id + 1;
+        id = Number(lastUpdate.id) + 1;
     } else {
         id = 1;
     }
-
 
     let urls = []
 
