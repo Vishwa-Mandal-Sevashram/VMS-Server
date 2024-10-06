@@ -1,6 +1,6 @@
 import {Router} from 'express'
-import { upload } from '../middlewares/multer.middleware'
-import { addNewEvent } from '../controllers/events.controllers'
+import { upload } from '../middlewares/multer.middleware.js'
+import { addNewEvent, getEvents, getSingleEvent } from '../controllers/events.controllers.js'
 
 const router = Router()
 

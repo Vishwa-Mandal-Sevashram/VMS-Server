@@ -15,7 +15,7 @@ const addNewEvent = asyncHandler(async(req, res) => {
 
     if(!events) throw new ApiError(404, "Events not found!")
 
-    if(updates.length > 0) {
+    if(events.length > 0) {
         let lastEventArray = events.silce(-1)
         let lastEvent = lastEventArray[0]
         id = Number(lastEvent.id) + 1
