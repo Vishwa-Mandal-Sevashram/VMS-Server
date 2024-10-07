@@ -58,12 +58,34 @@ const getSingleProject = asyncHandler( async(req, res) => {
     const {id} = req.params
     
     const project = await Project.findOne({id})
-    console.log(project)
+    // console.log(project)
 
     if(!project) throw new ApiError(404, "Project not found!")
 
     res.status(200).json(new ApiResponse(200, project, "Fetched Update successfully!"))
 })
 
+const deleteProject = asyncHandler( async(req, res) => {
+    const {id} = req.params
 
-export {addNewProject, getProjects, getSingleProject}
+    const isDeleted = await Project.findOneAndDelete({id})
+
+    if(!isDeleted) throw new ApiError(400, "Failed to delete Project")
+
+    res.status(201).json(new ApiResponse(201, isDeleted, "Project deleted successfully"))
+})
+
+const patchProject = asyncHandler( async(req, res) => {
+    const {id} = req.params
+    const data= req.body
+    
+    if(!data) throw new ApiError(400, "No data provided")
+
+    const isUpdated = await Project.findOneAndUpdate({id}, {$set: data}, {new: true, runValidators: true})
+
+    if(!isUpdated) throw new ApiError(400, "Update Failed")
+
+    res.status(201).json(new ApiResponse(201, isUpdated, "Successfully updated Project"))
+})
+
+export {addNewProject, getProjects, getSingleProject, deleteProject, patchProject}

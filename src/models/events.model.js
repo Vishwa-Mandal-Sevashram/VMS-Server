@@ -1,11 +1,18 @@
 import mongoose  from "mongoose";
 
 const eventSchema = new mongoose.Schema({
+    id: {
+        type: String, 
+        required: true
+    },
     title : {
         type: String,
         required: true
     },
-    venue: String,
+    venue: {
+        type: String,
+        required: true
+    },
     date: {
         type: Date
     },

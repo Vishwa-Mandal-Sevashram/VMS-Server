@@ -60,7 +60,7 @@ const getUpdates = asyncHandler(async (req, res) => {
 
     if(!updates) throw new ApiError(404, "Updates not found!")
 
-    if(updates <= 0) throw new ApiError(400, "Not added any update Yet.")
+    // if(updates <= 0) throw new ApiError(400, "Not added any update Yet.")
 
     res.status(200).json(new ApiResponse(200, updates, "Updates fethched successfully"))
 
@@ -70,13 +70,42 @@ const getSingleUpdate = asyncHandler(async (req, res) => {
     const {id} = req.params
 
     const update = await Update.findOne({id})
-    console.log(update)
+    // console.log(update)
 
     if(!update) throw new ApiError(404, "Update not found!")
 
     res.status(200).json(new ApiResponse(200, update, "Fetched update Successfully"))
 })
 
+const deleteUpdate = asyncHandler( async(req, res) => {
+    const {id} = req.params
 
-export { addNewUpdate, getUpdates, getSingleUpdate }
+    const isDeleted = await Update.findOneAndDelete({id})
+    if(!isDeleted) throw new ApiError(400, "Failed to delete Update!")
+
+    res.status(201).json(new ApiResponse(201, isDeleted, "Deleted update Successfully!"))
+})
+
+const patchUpdate = asyncHandler( async(req, res) => {
+    const {id} = req.params
+    // const {newdata} = req.body
+
+    // console.log('files -> ', req.files)
+    console.log(req.body)
+    // console.log(id)
+    const data = req.body
+
+    if(!data) throw new ApiError(400, "No data provided")
+
+    const isUpdated = await Update.findOneAndUpdate({id: id}, {$set: data}, {
+        new: true, runValidators: true
+    })
+
+    if(!isUpdated) throw new ApiError(400, "Update Failed")
+
+    res.status(201).json(new ApiResponse(200, isUpdated, "Successfully Updated Data!"))
+})
+
+
+export { addNewUpdate, getUpdates, getSingleUpdate, deleteUpdate, patchUpdate }
 
