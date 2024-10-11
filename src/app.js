@@ -5,8 +5,13 @@ import cookieParser from "cookie-parser";
 
 const app = express();
 
+const isProduction =  process.env.NODE_ENV === 'production'
+
+const clientURL = isProduction ?  'https://vms-client-one.vercel.app' : 'http://localhost:5173'
+
+
 app.use(cors({
-    origin: process.env.CORS_ORIGIN,
+    origin: clientURL,
     credentials: true
 }))
 
