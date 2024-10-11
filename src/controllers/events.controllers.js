@@ -55,7 +55,7 @@ const getEvents = asyncHandler(async (req, res) => {
 
     if (!events) throw new ApiError(404, "Events not found")
 
-    if (events <= 0) throw new ApiError(400, "Not added any event yet")
+    // if (events <= 0) throw new ApiError(400, "Not added any event yet")
 
     res.status(200).json(new ApiResponse(200, events, "Events fetched successfullty"))
 })
