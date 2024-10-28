@@ -10,13 +10,27 @@ const isProduction =  process.env.NODE_ENV === 'production'
 
 const clientURL = isProduction ?  'https://deepskyblue-chicken-154577.hostingersite.com' : 'http://localhost:5173'
 
-const __dirname = path.resolve()
+const allowedOrigins = [
+    'https://vmsshirpur.org',
+    'https://www.vmsshirpur.org',
+    'http://localhost:5173',
+    'http://localhost:5174',
+  ];
 
-
-app.use(cors({
-    origin: 'https://www.vmsshirpur.org',
+  const corsOptions = {
+    origin: (origin, callback) => {
+      // Allow requests with no origin, like mobile apps or curl requests
+      if (!origin) return callback(null, true);
+  
+      if (allowedOrigins.includes(origin)) {
+        callback(null, true); // Origin is allowed
+      } else {
+        callback(new Error('Not allowed by CORS')); // Origin is not allowed
+      }
+    },
     credentials: true
-}))
+  };
+app.use(cors(corsOptions))
 
 app.use(express.json({limit: '16kb'}))
 app.use(express.urlencoded({extended: true, limit: "16kb"}))
