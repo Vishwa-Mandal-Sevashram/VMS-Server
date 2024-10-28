@@ -11,8 +11,8 @@ const isProduction =  process.env.NODE_ENV === 'production'
 const clientURL = isProduction ?  'https://deepskyblue-chicken-154577.hostingersite.com' : 'http://localhost:5173'
 
 const allowedOrigins = [
-    'https://www.vmsshirpur.org',
     'https://vmsshirpur.org',
+    'https://www.vmsshirpur.org',
     'http://localhost:5173',
     'http://localhost:5174',
   ];
