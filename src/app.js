@@ -16,14 +16,16 @@ const allowedOrigins = [
     'http://localhost:5173',
     'http://localhost:5174',
   ];
-  
+
 
   const corsOptions = {
     origin: (origin, callback) => {
+        console.log('Origin:', origin);
+        
       // Allow requests with no origin, like mobile apps or curl requests
       if (!origin) return callback(null, true);
   
-      if (allowedOrigins.includes(origin)) {
+      if (allowedOrigins.indexOf(origin) !== -1) {
         callback(null, true); // Origin is allowed
       } else {
         callback(new Error('Not allowed by CORS')); // Origin is not allowed
