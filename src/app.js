@@ -25,6 +25,9 @@ app.use(cookieParser())
 
 
 //entry route
+app.get("/", (req, res) => {
+    res.send("Welcome to SVMS API!")
+})
 
 
 //import routers
