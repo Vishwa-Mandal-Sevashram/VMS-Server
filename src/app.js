@@ -6,31 +6,20 @@ import path from 'path'
 
 const app = express();
 
-const isProduction =  process.env.NODE_ENV === 'production'
+// const isProduction =  process.env.NODE_ENV === 'production'
 
-const clientURL = isProduction ?  'https://deepskyblue-chicken-154577.hostingersite.com' : 'http://localhost:5173'
+// const clientURL = isProduction ?  'https://deepskyblue-chicken-154577.hostingersite.com' : 'http://localhost:5173'
 
-const allowedOrigins = [
-    'https://vmsshirpur.org',
-    'https://www.vmsshirpur.org',
-    'http://localhost:5173',
-    'http://localhost:5174',
-  ];
+// const allowedOrigins = [
+//     'https://vmsshirpur.org',
+//     'https://www.vmsshirpur.org',
+//     'http://localhost:5173',
+//     'http://localhost:5174',
+//   ];
 
 
   const corsOptions = {
-    origin: (origin, callback) => {
-        console.log('Origin:', origin);
-        
-      // Allow requests with no origin, like mobile apps or curl requests
-      if (!origin) return callback(null, true);
-  
-      if (allowedOrigins.indexOf(origin) !== -1) {
-        callback(null, true); // Origin is allowed
-      } else {
-        callback(new Error('Not allowed by CORS')); // Origin is not allowed
-      }
-    },
+    origin: 'https://vmsshirpur.org',
     credentials: true
   };
 app.use(cors(corsOptions))
