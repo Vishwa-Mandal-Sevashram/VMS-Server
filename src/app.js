@@ -1,17 +1,20 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import path from 'path'
 
 
 const app = express();
 
 const isProduction =  process.env.NODE_ENV === 'production'
 
-const clientURL = isProduction ?  'https://vms-client-one.vercel.app' : 'http://localhost:5173'
+const clientURL = isProduction ?  'https://deepskyblue-chicken-154577.hostingersite.com' : 'http://localhost:5173'
+
+const __dirname = path.resolve()
 
 
 app.use(cors({
-    origin: clientURL,
+    origin: 'https://www.vmsshirpur.org',
     credentials: true
 }))
 
@@ -22,9 +25,7 @@ app.use(cookieParser())
 
 
 //entry route
-app.get('/', (req,res) => {
-    res.send('hello VMS')
-})
+
 
 //import routers
 import updateRouter from './routes/updates.routes.js'
@@ -41,6 +42,13 @@ app.use('/api/v1/events', eventRouter)
 app.use('/api/v1/subscribers', subscriberRouter)
 app.use('/api/v1/contacts', contactRouter)
 app.use('/api/v1/volunteers', volunteerRouter)
+
+
+// Serve the client static files
+
+
+
+
 
 
 export {app}
