@@ -10,18 +10,19 @@ const app = express();
 
 // const clientURL = isProduction ?  'https://deepskyblue-chicken-154577.hostingersite.com' : 'http://localhost:5173'
 
-// const allowedOrigins = [
-//     'https://vmsshirpur.org',
-//     'https://www.vmsshirpur.org',
-//     'http://localhost:5173',
-//     'http://localhost:5174',
-//   ];
+const allowedOrigins = ['https://vmsshirpur.org', 'https://www.vmsshirpur.org'];
 
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (allowedOrigins.includes(origin) || !origin) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true,
+};
 
-  const corsOptions = {
-    origin: 'https://vmsshirpur.org',
-    credentials: true
-  };
 app.use(cors(corsOptions))
 
 app.use(express.json({limit: '16kb'}))
