@@ -9,20 +9,6 @@ const addNewEvent = asyncHandler(async (req, res) => {
     const { title, address, date, description, venue } = req.body
     const images = req.files
 
-    //code for generating unique id's
-    const events = await Event.find({})
-    let id
-
-    if (!events) throw new ApiError(404, "Events not found!")
-
-    if (events.length > 0) {
-        let lastEventArray = events.silce(-1)
-        let lastEvent = lastEventArray[0]
-        id = Number(lastEvent.id) + 1
-    } else {
-        id = 1
-    }
-
     let urls = []
 
     if (images) {
@@ -34,7 +20,6 @@ const addNewEvent = asyncHandler(async (req, res) => {
     }
 
     const event = new Event({
-        id,
         title,
         description,
         date,
@@ -63,7 +48,7 @@ const getEvents = asyncHandler(async (req, res) => {
 const getSingleEvent = asyncHandler(async (req, res) => {
     const { id } = req.params
 
-    const event = await Event.findOne({ id })
+    const event = await Event.findById(id)
 
     if (!event) throw new ApiError(404, "Event not found!")
 
@@ -73,7 +58,7 @@ const getSingleEvent = asyncHandler(async (req, res) => {
 const deleteEvent = asyncHandler(async (req, res) => {
     const { id } = req.params
 
-    const isDeleted = await Event.findOneAndDelete({ id })
+    const isDeleted = await Event.findByIdAndDelete(id)
 
     if (!isDeleted) throw new ApiError("Failed to delete Event")
 

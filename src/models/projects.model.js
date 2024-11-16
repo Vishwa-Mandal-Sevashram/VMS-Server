@@ -11,7 +11,9 @@ const projectSchema = new mongoose.Schema({
     },
     description: {
         type: String,
-        required: true
+    },
+    shortDescription: {
+        type: String,
     },
     images: {
         type: [String]

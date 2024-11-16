@@ -7,7 +7,7 @@ import axios from "axios";
 
 
 const addNewProject = asyncHandler( async (req, res) => {
-    const { title, description } = req.body
+    const { title, description, shortDescription } = req.body
     const images = req.files
 
     //code for generating unique id's
@@ -34,6 +34,7 @@ const addNewProject = asyncHandler( async (req, res) => {
         id,
         title,
         description,
+        shortDescription,
         images: urls
     })
 
