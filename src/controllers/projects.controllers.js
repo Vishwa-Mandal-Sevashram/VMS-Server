@@ -30,6 +30,7 @@ const addNewProject = asyncHandler( async (req, res) => {
         urls = await Promise.all(promises)
     }
 
+    //create new project into database
     const project = new Project({
         id,
         title,
@@ -42,6 +43,7 @@ const addNewProject = asyncHandler( async (req, res) => {
 
     if(!isCreated) throw new ApiError(400, 'New Project is not created! Please try again')
 
+    //return response 
     return res.status(201).json(new ApiResponse(201, isCreated, "new Project added successfully!"))
 
 })
