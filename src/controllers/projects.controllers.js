@@ -9,6 +9,7 @@ import axios from "axios";
 const addNewProject = asyncHandler( async (req, res) => {
     const { title, description, shortDescription } = req.body
     const images = req.files
+    console.log(images)
 
     //code for generating unique id's
     const projects = await Project.find({});
@@ -26,10 +27,11 @@ const addNewProject = asyncHandler( async (req, res) => {
     let urls = []
 
     if(images) {
-        const promises = images.map((image) =>  uploadAndExtractURL(image.path))
+        const promises = images.map((image) =>  uploadAndExtractURL(image.buffer))
         urls = await Promise.all(promises)
     }
 
+    console.log(urls)
     //create new project into database
     const project = new Project({
         id,
@@ -44,7 +46,7 @@ const addNewProject = asyncHandler( async (req, res) => {
     if(!isCreated) throw new ApiError(400, 'New Project is not created! Please try again')
 
     //return response 
-    return res.status(201).json(new ApiResponse(201, isCreated, "new Project added successfully!"))
+    return res.status(201).json(new ApiResponse(201, isCreated, "New Project added successfully!"))
 
 })
 
