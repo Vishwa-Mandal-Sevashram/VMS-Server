@@ -6,9 +6,6 @@ import path from 'path'
 
 const app = express();
 
-// const isProduction =  process.env.NODE_ENV === 'production'
-
-// const clientURL = isProduction ?  'https://deepskyblue-chicken-154577.hostingersite.com' : 'http://localhost:5173'
 
 const allowedOrigins = ['https://vmsshirpur.org', 'https://www.vmsshirpur.org', "http:localhost:5173"];
 
@@ -20,7 +17,7 @@ const corsOptions = {
       callback(new Error('Not allowed by CORS'));
     }
   },
-  // origin: "http://localhost:5173",
+  //origin: "http://localhost:5173",
   credentials: true,
 };
  
