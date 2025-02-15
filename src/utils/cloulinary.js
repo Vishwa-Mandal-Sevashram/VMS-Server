@@ -2,6 +2,7 @@ import { v2 as cloudinary } from "cloudinary";
 import fs from "fs";
 import { ApiError } from "./ApiError.js"
 import streamifier from 'streamifier'
+import sharp from 'sharp'
 
 //cloudinary configuration
 cloudinary.config({
@@ -34,17 +35,39 @@ cloudinary.config({
 //     }
 // }
 
-const uploadOnCloudinary = (fileBuffer) => {
-    return new Promise((resolve, reject) => {
-        const stream = cloudinary.uploader.upload_stream((error, result) => {
-            if (error) {
-                reject(error);
-            } else {
-                resolve(result);
-            }
-        });
-        streamifier.createReadStream(fileBuffer).pipe(stream);
-    });
+const uploadOnCloudinary = async (fileBuffer) => {
+
+   try {
+
+    if (!fileBuffer || fileBuffer.length === 0) {
+        throw new Error("Invalid file buffer: Buffer is empty");
+      }
+      
+      console.log("File Buffer Size:", fileBuffer.length);
+
+     const compressedBuffer = await sharp(fileBuffer)
+     .resize(800)
+     .jpeg('webp')
+     .webp({quality: 70})
+     .toBuffer();
+ 
+     return new Promise((resolve, reject) => {
+         const stream = cloudinary.uploader.upload_stream({
+             resource_type: 'image',
+             format: 'webp',
+         },
+             (error, result) => {
+             if (error) {
+                 reject(error);
+             } else {
+                 resolve(result);
+             }
+         });
+         streamifier.createReadStream(compressedBuffer).pipe(stream);
+     });
+   } catch (error) {
+        console.log(error)
+   }
 };
 
 const removeFromCloudinary = async(arrayOfImageNames) => {
@@ -65,11 +88,12 @@ const removeFromCloudinary = async(arrayOfImageNames) => {
     }
 }
 
-const uploadAndExtractURL = async(path) => {
-    const res = await uploadOnCloudinary(path)
+const uploadAndExtractURL = async(buffer) => {
+    const res = await uploadOnCloudinary(buffer)
     if(!res) {
         throw new ApiError(401,"Error while uploading images. Make sure you have stable internet connection")
     }
+    // console.log(res.url)
     return res.url;
 }
 
