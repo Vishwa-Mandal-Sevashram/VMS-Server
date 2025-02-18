@@ -21,7 +21,7 @@ const corsOptions = {
   credentials: true,
 };
  
-app.use(cors()) //add cors options
+app.use(cors(corsOptions)) //add cors options
 
 app.use(express.json({limit: '16kb'}))
 app.use(express.urlencoded({extended: true, limit: "16kb"}))
