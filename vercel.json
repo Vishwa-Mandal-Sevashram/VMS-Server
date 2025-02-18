@@ -1,5 +1,11 @@
 {
     "version": 2,
+    "functions": {
+      "api/*.js": {
+        "maxDuration": 10,
+        "memory": 1024
+      }
+    },
     "builds": [
       {
         "src": "src/index.js",
@@ -9,7 +15,12 @@
     "routes": [
       {
         "src": "/(.*)",
-        "dest": "src/index.js"
+        "dest": "src/index.js",
+        "methods": ["POST", "GET", "PUT", "DELETE"],
+        "headers": {
+          "Content-Length": "52428800"
+        }
+        
       }
     ]
   }
