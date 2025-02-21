@@ -7,10 +7,9 @@ import axios from "axios";
 
 
 const addNewProject = asyncHandler( async (req, res) => {
-    const { title, description, shortDescription } = req.body
-    const images = req.files
-    console.log(images)
-
+    const { formData, urls } = req.body
+    
+    console.log(req.body)
     //code for generating unique id's
     const projects = await Project.find({});
     let id;
@@ -24,20 +23,20 @@ const addNewProject = asyncHandler( async (req, res) => {
     }
 
     //check if images are present with request if attached, then upload on cloudinary
-    let urls = []
+    // let urls = []
 
-    if(images) {
-        const promises = images.map((image) =>  uploadAndExtractURL(image.buffer))
-        urls = await Promise.all(promises)
-    }
+    // if(images) {
+    //     const promises = images.map((image) =>  uploadAndExtractURL(image.buffer))
+    //     urls = await Promise.all(promises)
+    // }
 
     console.log(urls)
     //create new project into database
     const project = new Project({
         id,
-        title,
-        description,
-        shortDescription,
+        title : formData.title,
+        description: formData.description,
+        shortDescription : formData.shortDescription,
         images: urls
     })
 

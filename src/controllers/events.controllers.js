@@ -6,28 +6,25 @@ import { ApiResponse } from "../utils/ApiResponse.js";
 import axios from "axios";
 
 const addNewEvent = asyncHandler(async (req, res) => {
-    const { title, address, date, description, venue } = req.body
-    const images = req.files
-    console.log(images)
+    const { formData, urls } = req.body
+    
 
-    let urls = []
+    // if (images) {
+    //     const promises = images.map(async(image) => {
+    //         return uploadAndExtractURL(image.buffer)
+    //         // urls.push(url)
+    //     })
 
-    if (images) {
-        const promises = images.map(async(image) => {
-            return uploadAndExtractURL(image.buffer)
-            // urls.push(url)
-        })
-
-        urls = await Promise.all(promises)
-    }
+    //     urls = await Promise.all(promises)
+    // }
 
 
     console.log(urls)
     const event = new Event({
-        title,
-        description,
-        date,
-        venue,
+        title: formData.title,
+        description: formData.description,
+        date : formData.date,
+        venue: formData.venue,
         images: urls
     })
 

@@ -5,7 +5,7 @@ import { verifyJWT } from '../middlewares/auth.middleware.js'
 
 const router = Router()
 
-router.route('/add').post(upload.array('images', 10) , verifyJWT, addNewProject)
+router.route('/add').post(verifyJWT, addNewProject)
 router.route('/').get(getProjects)
 router.route('/:id').get(getSingleProject)
 router.route('/remove/:id').delete(verifyJWT ,deleteProject)

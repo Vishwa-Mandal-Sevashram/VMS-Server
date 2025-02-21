@@ -21,10 +21,10 @@ const corsOptions = {
   credentials: true,
 };
  
-app.use(cors()) //add cors options
+app.use(cors(corsOptions)) //add cors options
 
 app.use(express.json({limit: '50mb'}))
-app.use(express.urlencoded({extended: true, limit: "50mb"}))
+app.use(express.urlencoded({extended: true, limit: "50mb  "}))
 app.use(express.static('public'))
 app.use(cookieParser())
 

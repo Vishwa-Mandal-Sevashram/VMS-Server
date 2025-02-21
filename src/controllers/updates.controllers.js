@@ -6,11 +6,8 @@ import { ApiResponse } from "../utils/ApiResponse.js";
 import axios from "axios";
 
 const addNewUpdate = asyncHandler( async(req, res) => {
-    const {title, description, address} = req.body
-    // console.log(req.files)
-    console.log(req.body)
-    const images = req.files
-    console.log(images)
+    const {formData, urls} = req.body
+   
 
     //code for generating unique id's
     const updates = await Update.find({});
@@ -26,20 +23,11 @@ const addNewUpdate = asyncHandler( async(req, res) => {
         id = 1;
     }
 
-    let urls = []
-
-    if(images) {
-        const promises = images.map((image) =>  uploadAndExtractURL(image.path))
-        urls = await Promise.all(promises)
-    }
-
-    console.log(urls)
-
     const update = new Update({
         id,
-        title,
-        description,
-        address,
+        title: formData.title,
+        description: formData.description,
+        address: formData.address,
         images : urls 
     })
 
