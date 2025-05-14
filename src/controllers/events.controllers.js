@@ -6,26 +6,14 @@ import { ApiResponse } from "../utils/ApiResponse.js";
 import axios from "axios";
 
 const addNewEvent = asyncHandler(async (req, res) => {
-    const { formData, urls } = req.body
+    const formData = req.body
     
-
-    // if (images) {
-    //     const promises = images.map(async(image) => {
-    //         return uploadAndExtractURL(image.buffer)
-    //         // urls.push(url)
-    //     })
-
-    //     urls = await Promise.all(promises)
-    // }
-
-
-    console.log(urls)
     const event = new Event({
         title: formData.title,
         description: formData.description,
         date : formData.date,
         venue: formData.venue,
-        images: urls
+        images: formData.images
     })
 
     const isCreated = await event.save()
@@ -72,7 +60,7 @@ const patchEvent = asyncHandler(async (req, res) => {
 
     if (!data) throw new ApiError(400, "No data provided")
 
-    const isUpdated = await Event.findOneAndUpdate({ id }, { $set: data }, { new: true, runValidators: true })
+    const isUpdated = await Event.findOneAndUpdate({ _id: id }, { $set: data }, { new: true, runValidators: true })
 
     if (!isUpdated) throw new ApiError(400, "Update Failed")
 

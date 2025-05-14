@@ -21,7 +21,7 @@ const corsOptions = {
   credentials: true,
 };
  
-app.use(cors(corsOptions)) //add cors options
+app.use(cors({origin: "http://localhost:5173"})) //add cors options
 
 app.use(express.json({limit: '20kb'}))
 app.use(express.urlencoded({extended: true, limit: "20kb"}))

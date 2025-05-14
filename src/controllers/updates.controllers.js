@@ -6,29 +6,13 @@ import { ApiResponse } from "../utils/ApiResponse.js";
 import axios from "axios";
 
 const addNewUpdate = asyncHandler( async(req, res) => {
-    const {formData, urls} = req.body
-   
-
-    //code for generating unique id's
-    const updates = await Update.find({});
-    let id;
-
-    if(!updates) throw new ApiError(404, "Updates not found!")
-
-    if (updates.length > 0) {   
-        let lastUpdateArray = updates.slice(-1);
-        let lastUpdate = lastUpdateArray[0];
-        id = Number(lastUpdate.id) + 1;
-    } else {
-        id = 1;
-    }
-
+    const formData = req.body
+    
     const update = new Update({
-        id,
         title: formData.title,
         description: formData.description,
         address: formData.address,
-        images : urls 
+        images : formData.images 
     })
 
     const isCreated = await update.save()
@@ -57,7 +41,7 @@ const getUpdates = asyncHandler(async (req, res) => {
 const getSingleUpdate = asyncHandler(async (req, res) => {
     const {id} = req.params
 
-    const update = await Update.findOne({id})
+    const update = await Update.findOne({_id: id})
     // console.log(update)
 
     if(!update) throw new ApiError(404, "Update not found!")
@@ -68,7 +52,7 @@ const getSingleUpdate = asyncHandler(async (req, res) => {
 const deleteUpdate = asyncHandler( async(req, res) => {
     const {id} = req.params
 
-    const isDeleted = await Update.findOneAndDelete({id})
+    const isDeleted = await Update.findOneAndDelete({_id: id})
     if(!isDeleted) throw new ApiError(400, "Failed to delete Update!")
 
     res.status(201).json(new ApiResponse(201, isDeleted, "Deleted update Successfully!"))
@@ -85,7 +69,7 @@ const patchUpdate = asyncHandler( async(req, res) => {
 
     if(!data) throw new ApiError(400, "No data provided")
 
-    const isUpdated = await Update.findOneAndUpdate({id: id}, {$set: data}, {
+    const isUpdated = await Update.findOneAndUpdate({_id: id}, {$set: data}, {
         new: true, runValidators: true
     })
 

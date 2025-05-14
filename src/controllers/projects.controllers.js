@@ -7,7 +7,7 @@ import axios from "axios";
 
 
 const addNewProject = asyncHandler( async (req, res) => {
-    const { formData, urls } = req.body
+    const formData = req.body
     
     console.log(req.body)
     //code for generating unique id's
@@ -30,14 +30,14 @@ const addNewProject = asyncHandler( async (req, res) => {
     //     urls = await Promise.all(promises)
     // }
 
-    console.log(urls)
+    
     //create new project into database
     const project = new Project({
         id,
         title : formData.title,
         description: formData.description,
         shortDescription : formData.shortDescription,
-        images: urls
+        images: formData.images
     })
 
     const isCreated = await project.save()
