@@ -1,10 +1,6 @@
 import mongoose  from "mongoose";
 
 const updateSchema = new mongoose.Schema({
-    id: {
-        type: String,
-        unique: true
-    },
     title : {
         type: String,
         required: true

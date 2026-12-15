@@ -1,7 +1,7 @@
 {
-  "name": "huwistyle",
+  "name": "VMS",
   "version": "1.0.0",
-  "description": "A new clothing Brand",
+  "description": "An NGO Website",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -37,6 +37,7 @@
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.4",
     "babel-loader": "^9.2.1",
+    "nodemon": "^3.1.14",
     "prettier": "^3.2.5",
     "webpack": "^5.94.0",
     "webpack-cli": "^5.1.4"
